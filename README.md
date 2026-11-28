@@ -1,111 +1,96 @@
-# Spreadsheet Rust
-A versatile and feature-rich spreadsheet application implemented in Rust with both terminal-based and web interfaces.
-### Authors
-- Laksh Goel (2023CS10848)
-- Yuvika Chaudhary (2023CS10353)
-- Adit Jindal (2023CS50353)
+# SpreadsheetRust
+
+A feature-rich spreadsheet application implemented in Rust, with both terminal-based and web interfaces.
+
+The application supports spreadsheet formulas, automatic dependency tracking, interactive data visualization, and persistent spreadsheet state.
+
 ## Features
-- **Dual Interface**: Both terminal and web-based interfaces for versatile usage
-- **Formula Support**: Calculate cell values with various formulas and operations
-- **Range Functions**: Support for SUM, AVG, MIN, MAX, and STDEV across cell ranges
-- **Dependency Management**: Automatic recalculation of dependent cells
-- **Cycle Detection**: Prevention of circular dependencies in formulas
-- **Undo/Redo**: Track and reverse changes to the spreadsheet
-- **Data Visualization**: Create charts and graphs in the web interface
-- **Image Generation**: Visual representation of spreadsheet data as pixel art/images
-- **JSON Import/Export**: Save and load spreadsheets in JSON format
 
-## Prerequisites
-- Rust (latest stable version recommended)
-- pkg-config
-- libfontconfig1-dev pkg-config (for Linux systems)
-- wasm-bindgen (for web extension)
-- trunk (for web extension)
+### Spreadsheet Engine
+- **Formula Evaluation:** Arithmetic expressions, cell references, and range-based functions.
+- **Dependency Tracking:** Tracks relationships between cells and automatically recalculates dependent values when inputs change.
+- **Cycle Detection:** Identifies circular dependencies in spreadsheet formulas.
+- **Range Operations:** Supports `SUM`, `AVG`, `MIN`, `MAX`, and `STDEV`.
+- **Undo/Redo:** Revert and restore spreadsheet modifications.
+- **JSON Persistence:** Save and load spreadsheet state through JSON files.
 
-## Quick Start
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/SpreadsheetRust.git
-   cd SpreadsheetRust
-   ```
-2. Build the project:
-   ```bash
-   make
-   ```
-3. Run the extension version:
-   ```bash
-    make ext1
-    ```
+### Terminal Interface
+- Interactive spreadsheet navigation and cell editing.
+- Formula assignment and evaluation.
+- Range-based computations.
+- Spreadsheet saving and loading.
 
-### Usage with Makefile
-This project includes a Makefile with various commands to simplify operation:
-- `make`: Build the terminal version (default)
-- `make run ARGS="<rows> <columns>"`: Run the terminal spreadsheet with specified dimensions.
-  - Example: `make run ARGS="20 20"` creates a 20x20 spreadsheet.
-- `make ext1`: Build and run the web extension.
-- `make test`: Run all tests for the project.
-- `make clean`: Clean build artifacts.
-- `make docs`: Generate documentation.
+### Web Interface
+- Interactive cell editing and mouse-based range selection.
+- Dynamic charts and data visualization.
+- Pixel-art generation from spreadsheet data.
+- Undo/redo controls.
+- Light and dark themes.
 
-## Terminal Interface Commands
-- `A1=5`: Set cell A1 to value 5
-- `B2=SUM(A1:A10)`: Calculate sum of range A1:A10.
-- `C3=A1+B2`: Perform arithmetic operations.
-- `D4=AVG(B1:B5)`: Calculate average of range B1:B5.
-- `w, a, s, d`: Navigate the spreadsheet (up, left, down, right).
-- `scroll_to A10`: Jump to a specific cell.
-- `enable_output, disable_output`: Toggle output display.
-- `save filename.json`: Save current spreadsheet state.
-- `q`: Quit the application.
+## Architecture
 
-## Web Interface
-The web interface provides a modern graphical user experience with additional features:
+The application separates spreadsheet functionality from its user interfaces, with shared parsing and spreadsheet operations supporting both terminal and web-based interaction.
 
-- Intuitive cell editing and formula entry
-- Range selection with mouse
-- Dynamic charting and visualization
-- Pixel art/image generation from data
-- Undo/Redo buttons
-- Theme switching (light/dark mode)
+The project is implemented in Rust and includes a WebAssembly-based web application workflow.
 
-## Project Structure
-- `terminal/`: Terminal interface implementation
-- `extension/`: Web interface implementation
-    - `backend/`: Backend logic for the web extension
-    - `frontend/`: Frontend components for the web UI
-    - `parser/`: Command parsing for both interfaces
-- `tests/`: Unit and integration tests
+## Example Usage
 
-## Testing
-The project includes comprehensive tests:
-    
-    - Backend functionality tests
-    - Frontend interaction tests
-    - Formula parsing and evaluation tests
-    - Graph dependency tests
+Assign values and evaluate formulas:
 
-## Documentation
-Generate documentation with:
-```bash
-make report
-cargo doc --open
+```text
+A1=5
+A2=10
+A3=A1+A2
+B1=SUM(A1:A10)
+B2=AVG(A1:A10)
 ```
 
-## Other Comments
-- The coverage for cargo-tarpaulin does not include `main.rs`, `extension_main.rs`, `extension/frontend/web.rs`.
-- The web interface is run on localhost::8000 (port 8000) when run from the CLI.
+Changes to referenced cells propagate to dependent formulas automatically.
 
-<!-- For terminal:
-cargo run #rows #cols - to specify size to initiate
-cargo run #rows #cols path - to open from a given json file as per the path. If the path does not work, then a new sheet as per the given dimensions is initiated.
+## Building and Running
 
-For web:
-trunk serve - creates a new sheet of 100 x 100 (default size)
-setting environment variables for rows and columns: - to create new sheet of the specified size
-Windows - $env:MY_ROWS="#"; $env:MY_COLS="#"; trunk serve
-Linux - MY_ROWS=# MY_COLS=# trunk serve
+### Prerequisites
 
-After using env variables, they can be reset using - 
-Windows: Remove-Item Env:VAR_NAME
-Linux: unset VAR_NAME -->
+- Rust and Cargo
+- GNU Make
+- `pkg-config`
+- Fontconfig development libraries (Linux)
+- Trunk and wasm-bindgen (for the web application)
+
+### Build the terminal application
+
+```bash
+git clone https://github.com/Adit-Jindal/SpreadsheetRust.git
+cd SpreadsheetRust
+make
+```
+
+### Run
+
+```bash
+make run ARGS="20 20"
+```
+
+### Run tests
+
+```bash
+make test
+```
+
+### Web application
+
+See the Makefile for the available web build and development-server targets.
+
+## Project Structure
+
+| Directory / File | Purpose |
+|---|---|
+| `src/` | Application and spreadsheet implementation |
+| `tests/` | Unit and integration tests |
+| `autograder_testcases/` | Additional test inputs |
+| `Cargo.toml` | Rust package configuration |
+| `Makefile` | Build, execution, testing and documentation targets |
+
+## Contributors
+
+This project was developed collaboratively. (See the repository history for individual contributions.)
